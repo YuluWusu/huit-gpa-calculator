@@ -1012,31 +1012,52 @@ function closeImportModal() {
 
 async function refreshCaptcha() {
     const img = document.getElementById('captcha-img');
+    const errorMsg = document.getElementById('import-error-message');
     if (!img) return;
+
+    if (errorMsg) {
+        errorMsg.style.display = 'none';
+        errorMsg.textContent = '';
+    }
 
     try {
         const initRes = await fetch('/api/init');
-        if (!initRes.ok) throw new Error("Network error");
-
-        const initData = await initRes.json();
-        if (initData.success) {
-            apiContext.token = initData.token;
-            apiContext.ncforminfo = initData.ncforminfo;
-            apiContext.cookies = initData.cookies;
-
-            const captchaRes = await fetch('/api/captcha?cookies=' + encodeURIComponent(apiContext.cookies.join(';')));
-            const captchaData = await captchaRes.json();
-
-            if (captchaData.success) {
-                img.src = captchaData.image;
-                useRealAPI = true;
-                return;
-            }
+        let initData = null;
+        try {
+            initData = await initRes.json();
+        } catch (_) {
+            throw new Error(initRes.status === 404
+                ? 'Không tìm thấy API (/api/init). Hãy chạy bằng vercel dev hoặc deploy lên Vercel.'
+                : `Lỗi server (/api/init - HTTP ${initRes.status})`);
         }
+
+        if (!initRes.ok || !initData.success) {
+            const detail = initData?.status ? ` (HTTP ${initData.status}${initData.title ? ` - ${initData.title}` : ''})` : '';
+            throw new Error((initData?.error || 'Không khởi tạo được kết nối tới HUIT') + detail);
+        }
+
+        apiContext.token = initData.token;
+        apiContext.ncforminfo = initData.ncforminfo;
+        apiContext.cookies = initData.cookies;
+
+        const captchaRes = await fetch('/api/captcha?cookies=' + encodeURIComponent(apiContext.cookies.join(';')));
+        const captchaData = await captchaRes.json();
+
+        if (!captchaRes.ok || !captchaData.success) {
+            throw new Error(captchaData?.error || 'Không tải được ảnh Captcha từ HUIT');
+        }
+
+        img.src = captchaData.image;
+        img.alt = 'Captcha Image';
+        useRealAPI = true;
     } catch (e) {
         console.error('Lỗi khi tải Captcha:', e);
         img.src = '';
-        img.alt = 'Chưa thể tải Captcha, vui lòng deploy API';
+        img.alt = e.message || 'Chưa thể tải Captcha';
+        if (errorMsg) {
+            errorMsg.textContent = '⚠️ ' + (e.message || 'Chưa thể tải Captcha');
+            errorMsg.style.display = 'block';
+        }
         useRealAPI = false;
     }
 }
