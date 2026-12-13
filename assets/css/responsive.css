@@ -1,0 +1,410 @@
+/* =========================================================
+   RESPONSIVE CSS - GIỮ NGUYÊN PHONG CÁCH CỔ ĐIỂN
+   Tối ưu trải nghiệm cho Tablet & Điện thoại
+   ========================================================= */
+
+/* ====== TABLET (<= 992px) ====== */
+@media (max-width: 992px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        position: static;
+        order: -1;
+    }
+
+    .semesters-container {
+        order: 0;
+    }
+}
+
+/* ====== MÀN HÌNH VỪA & NHỎ (<= 768px) ====== */
+@media (max-width: 768px) {
+    body {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    header {
+        padding: 12px 12px 10px;
+    }
+
+    .header-text h1 {
+        font-size: 22px;
+    }
+
+    /* Chuyển bảng môn học thành từng thẻ cổ điển để không bị tràn ngang */
+    .courses-table {
+        display: block;
+        width: 100%;
+        border: none;
+        margin-bottom: 6px;
+    }
+
+    .courses-table thead {
+        display: none;
+    }
+
+    .courses-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .courses-table tr {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid #808080;
+        background-color: #ffffff;
+    }
+
+    .courses-table tbody tr:nth-child(even) td,
+    .courses-table tbody tr:hover td {
+        background-color: transparent;
+    }
+
+    .courses-table td {
+        border: none;
+        border-bottom: 1px solid #d4d0c8;
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    .courses-table td::before {
+        font-size: 10px;
+        font-weight: bold;
+        color: #003366;
+        text-transform: uppercase;
+        letter-spacing: 0.2px;
+    }
+
+    /* Dòng 1: Tên môn học (full hàng) */
+    .courses-table td:nth-child(1) {
+        grid-column: 1 / -1;
+        background-color: #e6eef7 !important;
+        border-bottom: 1px solid #8aa0b8;
+    }
+    .courses-table td:nth-child(1)::before {
+        content: "Tên môn học";
+    }
+
+    /* Dòng 2: TC | QT | CK | Tỷ lệ */
+    .courses-table td:nth-child(2) {
+        grid-column: 1 / 2;
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(2)::before {
+        content: "TC";
+    }
+
+    .courses-table td:nth-child(3) {
+        grid-column: 2 / 3;
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(3)::before {
+        content: "QT";
+    }
+
+    .courses-table td:nth-child(4) {
+        grid-column: 3 / 4;
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(4)::before {
+        content: "CK";
+    }
+
+    .courses-table td:nth-child(5) {
+        grid-column: 4 / 5;
+    }
+    .courses-table td:nth-child(5)::before {
+        content: "Tỷ lệ";
+    }
+
+    /* Dòng 3: Điểm số | Điểm chữ | GPA | Đánh giá */
+    .courses-table td:nth-child(6),
+    .courses-table td:nth-child(7),
+    .courses-table td:nth-child(8),
+    .courses-table td:nth-child(9) {
+        background-color: #fffff0 !important;
+        text-align: center;
+        align-items: center;
+        padding: 5px 4px;
+    }
+
+    .courses-table td:nth-child(6) {
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(6)::before {
+        content: "Điểm số";
+    }
+
+    .courses-table td:nth-child(7) {
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(7)::before {
+        content: "Chữ";
+    }
+
+    .courses-table td:nth-child(8) {
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(8)::before {
+        content: "GPA";
+    }
+
+    .courses-table td:nth-child(9)::before {
+        content: "Đánh giá";
+    }
+
+    /* Dòng 4: Nút xóa môn */
+    .courses-table td:nth-child(10) {
+        grid-column: 1 / -1;
+        border-bottom: none;
+        padding: 5px 6px;
+        background-color: #f4f4f0 !important;
+        align-items: flex-end;
+    }
+
+    .courses-table td:nth-child(10) .btn {
+        padding: 3px 12px;
+    }
+
+    /* Ô nhập trên điện thoại dễ bấm hơn */
+    .course-input,
+    select.course-input {
+        font-size: 13px;
+        padding: 5px 6px;
+        min-height: 32px;
+    }
+
+    /* What-If result */
+    .whatif-result {
+        grid-template-columns: 1fr;
+    }
+
+    .whatif-result-item {
+        border-right: none;
+        border-bottom: 1px dotted #999966;
+        padding-bottom: 6px;
+    }
+
+    .whatif-result-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    /* What-If table responsive */
+    .whatif-table,
+    .whatif-table thead,
+    .whatif-table tbody,
+    .whatif-table tr,
+    .whatif-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .whatif-table thead {
+        display: none;
+    }
+
+    .whatif-table tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 6px;
+        padding: 8px;
+        border: 1px solid #808080;
+        background-color: #f9f9f7;
+        margin-bottom: 6px;
+        align-items: center;
+    }
+
+    .whatif-table td {
+        border: none;
+        padding: 0;
+    }
+
+    .whatif-table td:nth-child(1) {
+        grid-column: 1 / -1;
+    }
+
+    .whatif-table input {
+        font-size: 13px;
+        padding: 5px 6px;
+        min-height: 32px;
+    }
+}
+
+/* ====== ĐIỆN THOẠI (<= 640px) ====== */
+@media (max-width: 640px) {
+    body {
+        padding: 6px;
+    }
+
+    .header-top {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .header-logo {
+        width: 50px;
+    }
+
+    .header-text h1 {
+        font-size: 19px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+    }
+
+    .feature-chip {
+        font-size: 10px;
+        padding: 2px 6px;
+    }
+
+    /* Thanh nút chính 2x2 dễ bấm */
+    .controls {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        gap: 6px;
+    }
+
+    .controls .btn {
+        width: 100%;
+        min-height: 36px;
+        font-size: 12px;
+    }
+
+    /* Guide panel */
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Semester header gọn gàng */
+    .semester-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .semester-title {
+        width: 100%;
+    }
+
+    .semester-title input {
+        flex: 1;
+        width: 100%;
+        min-height: 30px;
+    }
+
+    .semester-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        align-items: center;
+    }
+
+    .semester-gpa {
+        width: 100%;
+        text-align: center;
+        order: -1;
+    }
+
+    .semester-actions .btn {
+        flex: 1;
+        min-height: 30px;
+    }
+
+    /* Modal vừa khít màn hình điện thoại */
+    .modal-content {
+        width: 95%;
+        margin: 12px auto;
+        padding: 12px;
+    }
+
+    .modal-content h2 {
+        margin: -12px -12px 12px -12px !important;
+        padding: 6px 32px 6px 10px;
+        font-size: 12px !important;
+    }
+
+    .close-modal {
+        top: 5px;
+        right: 6px;
+    }
+
+    /* Cột tỷ lệ + TC/QT/CK chuyển 2x2 trên màn hình hẹp để select không bị cắt */
+    .courses-table tr {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .courses-table td:nth-child(2) {
+        grid-column: 1 / 2;
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(3) {
+        grid-column: 2 / 3;
+        border-right: none;
+    }
+    .courses-table td:nth-child(4) {
+        grid-column: 1 / 2;
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(5) {
+        grid-column: 2 / 3;
+    }
+
+    .courses-table td:nth-child(6) {
+        grid-column: 1 / 2;
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(7) {
+        grid-column: 2 / 3;
+        border-right: none;
+    }
+    .courses-table td:nth-child(8) {
+        grid-column: 1 / 2;
+        border-right: 1px solid #d4d0c8;
+    }
+    .courses-table td:nth-child(9) {
+        grid-column: 2 / 3;
+    }
+}
+
+/* ====== ĐIỆN THOẠI RẤT NHỎ (<= 420px) ====== */
+@media (max-width: 420px) {
+    .captcha-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .captcha-container img {
+        width: 100%;
+        height: 44px;
+    }
+
+    /* Hàng Ngày sinh + Lớp học trong Import modal xuống dòng cho dễ nhập */
+    #import-form-container > div[style*="display: flex"] {
+        flex-direction: column;
+        gap: 0 !important;
+    }
+
+    .badges-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+    }
+
+    .badge-item {
+        padding: 4px 1px;
+    }
+
+    .badge-item .badge-name {
+        font-size: 8.5px;
+    }
+}
