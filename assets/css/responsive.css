@@ -281,6 +281,10 @@
         font-size: 12px;
     }
 
+    .controls .btn:last-child {
+        grid-column: 1 / -1;
+    }
+
     /* Guide panel */
     .guide-grid {
         grid-template-columns: 1fr;

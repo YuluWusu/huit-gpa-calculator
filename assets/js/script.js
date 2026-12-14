@@ -261,7 +261,8 @@ function calculateFinalScore(course) {
     const qtWeight = course.w_qt / 100;
     const ckWeight = course.w_ck / 100;
     const final = (course.qt * qtWeight) + (course.ck * ckWeight);
-    return Math.round(final * 100) / 100;
+    // Làm tròn 1 chữ số thập phân trước khi xét điểm chữ (tránh lệch 8,5 nhưng xếp B+)
+    return Math.round((final + Number.EPSILON) * 10) / 10;
 }
 
 // Hàm tìm option phần trăm phù hợp
@@ -397,7 +398,7 @@ function calculateGPA(courses) {
 
 // Hàm tính ĐIỂM TRUNG BÌNH của một học kỳ
 function calculateAverage(courses) {
-    if (!courses || courses.length === 0) return '0,0';
+    if (!courses || courses.length === 0) return '0,00';
 
     let totalWeightedScore = 0;
     let totalCredits = 0;
@@ -414,12 +415,12 @@ function calculateAverage(courses) {
         totalCredits += credit;
     });
 
-    return totalCredits > 0 ? formatScoreWithComma(totalWeightedScore / totalCredits) : '0,0';
+    return totalCredits > 0 ? formatGPAWithTwoDecimals(totalWeightedScore / totalCredits) : '0,00';
 }
 
 // Hàm tính ĐIỂM TRUNG BÌNH tổng thể
 function calculateOverallScore() {
-    if (data.length === 0) return '0,0';
+    if (data.length === 0) return '0,00';
 
     let totalWeightedScore = 0;
     let totalCredits = 0;
@@ -439,7 +440,7 @@ function calculateOverallScore() {
     });
 
     const score = totalCredits > 0 ? totalWeightedScore / totalCredits : 0;
-    return formatScoreWithComma(score);
+    return formatGPAWithTwoDecimals(score);
 }
 
 // Hàm tính GPA tổng thể
@@ -1657,4 +1658,43 @@ function toggleGuide() {
     if (!body) return;
     body.style.display = guideOpen ? 'block' : 'none';
     if (icon) icon.textContent = guideOpen ? '\u25b2' : '\u25bc';
+}
+
+// ============================================================
+// SECTION: TÍNH LẠI TOÀN BỘ (GIỮ NGUYÊN DỮ LIỆU)
+// ============================================================
+function recalculateAll() {
+    if (!Array.isArray(data)) return;
+
+    data.forEach(sem => {
+        if (!sem || !Array.isArray(sem.courses)) return;
+        sem.courses.forEach(course => {
+            course.credit = validateCredit(course.credit);
+            course.qt = validateScore(course.qt);
+            course.ck = validateScore(course.ck);
+            course.finalScore = calculateFinalScore(course);
+        });
+    });
+
+    try {
+        localStorage.setItem('gpa_data', JSON.stringify(data));
+    } catch (e) {
+        console.error('Lỗi lưu dữ liệu khi tính lại:', e);
+    }
+
+    render();
+    if (typeof updateWhatIf === 'function') {
+        updateWhatIf();
+    }
+
+    const btn = document.getElementById('btn-recalculate');
+    if (btn) {
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<span class="btn-icon">✓</span> Đã tính lại';
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.innerHTML = originalHTML;
+            btn.disabled = false;
+        }, 1200);
+    }
 }
